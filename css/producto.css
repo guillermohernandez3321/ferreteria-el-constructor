@@ -1,0 +1,413 @@
+/* ==========================================
+   ESTILOS GENERALES
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    padding: 30px;
+}
+
+
+/* ==========================================
+   TITULO PRINCIPAL
+   ========================================== */
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #1f2937;
+}
+
+body > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 25px 0;
+}
+
+
+/* ==========================================
+   SECCIONES
+   ========================================== */
+
+.seccion-producto,
+.seccion-consulta {
+    background: white;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.seccion-producto h2,
+.seccion-consulta h2 {
+    margin-bottom: 8px;
+    color: #1f2937;
+}
+
+.seccion-consulta > p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   FORMULARIO
+   ========================================== */
+
+#formProducto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#formProducto #mensajeProducto {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-weight: 600;
+}
+
+#formProducto .mensaje-exito {
+    color: #187a36;
+}
+
+#formProducto .mensaje-error {
+    color: #c62828;
+}
+
+#formProducto .mensaje-info {
+    color: #444;
+}
+
+#formProducto label {
+    font-weight: bold;
+    color: #374151;
+    
+
+}
+
+#formProducto input,
+#formProducto textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    background: #fff;
+}
+
+#formProducto textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+
+/* ==========================================
+   CAMPOS DE DESCRIPCIÓN
+   ========================================== */
+
+#formProducto label[for="descripcion"],
+#formProducto #descripcion {
+    grid-column: span 2;
+}
+
+
+/* ==========================================
+   BOTÓN GUARDAR
+   ========================================== */
+
+#formProducto button {
+    grid-column: span 2;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#formProducto button:hover {
+    background: #1d4ed8;
+}
+
+
+/* ==========================================
+   CONTROLES DE CONSULTA
+   ========================================== */
+
+.controles-productos {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+#buscarProducto {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#btnMostrarProducto {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #374151;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#btnMostrarProducto:hover {
+    background: #1f2937;
+}
+
+
+/* ==========================================
+   RESUMEN
+   ========================================== */
+
+.resumen-productos {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    background: #eef2ff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.resumen-productos strong {
+    color: #374151;
+}
+
+#totalProductos {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+
+/* ==========================================
+   TABLA
+   ========================================== */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#tablaProductos {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+#tablaProductos th {
+    background: #1f2937;
+    color: white;
+    padding: 13px;
+    text-align: left;
+}
+
+#tablaProductos td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+#tablaProductos tbody tr:hover {
+    background: #f9fafb;
+}
+
+
+/* ==========================================
+   BOTON VOLVER
+   ========================================== */
+
+body > button {
+    display: block;
+    margin: 25px auto;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    background: #6b7280;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body > button:hover {
+    background: #4b5563;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px;
+    }
+
+    #formProducto {
+        grid-template-columns: 1fr;
+    }
+
+    #formProducto label[for="descripcion"],
+    #formProducto #descripcion,
+    #formProducto button {
+        grid-column: span 1;
+    }
+
+    .controles-productos {
+        flex-direction: column;
+    }
+
+    #btnMostrarProducto {
+        width: 100%;
+    }
+
+}
+
+#btnLimpiarConsulta {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #dc2626;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#btnLimpiarConsulta:hover {
+    background: #b91c1c;
+}
+
+
+/* Mensajes del formulario de productos */
+
+.mensaje-producto {
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.mensaje-exito {
+    color: #187a36;
+}
+
+.mensaje-error {
+    color: #c62828;
+}
+
+.mensaje-info {
+    color: #444;
+}
+
+
+
+/* ==========================================
+   ACCIONES DE LA TABLA DE PRODUCTOS
+========================================== */
+
+.acciones-producto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 180px;
+}
+
+.btn-editar-producto,
+.btn-baja-producto,
+.btn-cancelar-edicion,
+.btn-activar-producto {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.btn-editar-producto {
+    background: #1976d2;
+    color: white;
+}
+
+.btn-editar-producto:hover {
+    background: #125ca1;
+}
+
+.btn-baja-producto {
+    background: #c62828;
+    color: white;
+}
+
+.btn-baja-producto:hover {
+    background: #a51e1e;
+}
+
+.btn-baja-producto.confirmar-baja {
+    background: #f9a825;
+    color: #222;
+}
+
+.btn-cancelar-edicion {
+    background: #757575;
+    color: white;
+}
+
+.btn-activar-producto:hover {
+    background: #00c635;
+}
+
+
+.btn-editar-producto:disabled,
+.btn-baja-producto:disabled,
+.btn-activar-producto:disabled,
+#formProducto button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#formProducto #mensajeProducto {
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================
+   ALERTA DE STOCK BAJO
+========================================== */
+
+.stock-bajo {
+    background-color: #fff0f0 !important;
+    color: #c62828 !important;
+    font-weight: bold;
+    border: 1px solid #ef9a9a;
+    text-align: center;
+}
+
+/* Indicador visual para existencias bajas */
+.stock-bajo::after {
+    content: " ⚠️";
+}

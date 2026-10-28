@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Ferretería</title>
+<link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/cargas.css">
+    <link rel="stylesheet" href="css/producto.css">
+</head>
+
+<body>
+
+<!-- PANTALLA DE CARGA -->
+<div id="pantallaCarga" class="pantalla-carga oculto">
+    <div class="cargador"></div>
+    <h2>Cargando...</h2>
+    <p>Por favor espera</p>
+</div>
+
+<!-- MENÚ LATERAL -->
+<aside class="menu-lateral">
+
+    <div class="logo-menu">
+        <img src="img/logo2.jpg" alt="Logo de la ferretería">
+        <h2>Ferretería</h2>
+    </div>
+
+    <div class="usuario-menu">
+        <p id="nombreUsuario"></p>
+    </div>
+
+    <nav id="menuPrincipal">
+        <button id="btnDashboard" onclick="mostrarSeccion('dashboard')">📊 Dashboard</button>
+        <button id="btnInicio" onclick="mostrarSeccion('inicio')">🏠 Administración</button>
+        <button id="btnInventarios" onclick="mostrarSeccion('inventarios')">📦 Inventarios</button>
+        <button id="btnVentas" onclick="mostrarSeccion('ventas')">🧾 Ventas</button>
+        <button id="btnReportes" onclick="mostrarSeccion('reportes')">📊 Reportes</button>
+        <button onclick="cerrarSesion()">🚪 Cerrar sesión</button>
+    </nav>
+
+</aside>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="contenido">
+
+    <header class="encabezado">
+        <h1>Sistema de Gestión de Ferretería</h1>
+        <p id="bienvenida">Bienvenido</p>
+    </header>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section id="dashboard" class="seccion oculto">
+
+        <h2>📊 Dashboard</h2>
+        <p>Resumen general del negocio.</p>
+
+        <div class="tarjetas">
+
+            <div id="tarjetaDashVentas" class="tarjeta tarjeta-clic" onclick="abrirPanel('panelDashVentas')"
+                 ondblclick="cerrarPanel('panelDashVentas')">
+                <h3>🧾 Ventas de hoy</h3>
+                <p id="dashCantidadVentas">0</p>
+                <span>Ver detalle</span>
+            </div>
+
+            <div id="tarjetaDashStock" class="tarjeta tarjeta-clic" onclick="abrirPanel('panelDashStock')"
+                 ondblclick="cerrarPanel('panelDashStock')">
+                <h3>⚠️ Stock </h3>
+                <p id="dashCantidadStock">0</p>
+                <span>Productos por reponer</span>
+            </div>
+
+            <div id="tarjetaDashCompras" class="tarjeta tarjeta-clic" onclick="abrirPanel('panelDashCompras')"
+                 ondblclick="cerrarPanel('panelDashCompras')">
+                <h3>🛒 Compras </h3>
+                <p id="dashCantidadCompras">0</p>
+                <span>Ver detalle</span>
+            </div>
+
+            <div id="tarjetaDashClientes" class="tarjeta tarjeta-clic" onclick="abrirPanel('panelDashClientes')"
+                 ondblclick="cerrarPanel('panelDashClientes')">
+                <h3>👥 Clientes</h3>
+                <p id="dashCantidadClientes">0</p>
+                <span>Clientes registrados</span>
+            </div>
+
+        </div>
+
+        <!-- PANEL VENTAS DE HOY -->
+        <div id="panelDashVentas" class="menu-usuarios oculto">
+            <h2>🧾 Ventas</h2>
+            <div id="contenidoDashVentas"></div>
+        </div>
+
+        <!-- PANEL STOCK BAJO -->
+        <div id="panelDashStock" class="menu-usuarios oculto">
+            <h2>⚠️ Productos con stock bajo</h2>
+            <div id="contenidoDashStock"></div>
+        </div>
+
+        <!-- PANEL COMPRAS DEL MES -->
+        <div id="panelDashCompras" class="menu-usuarios oculto">
+            <h2>🛒 Compras del mes</h2>
+            <div id="contenidoDashCompras"></div>
+        </div>
+
+        <!-- PANEL CLIENTES -->
+        <div id="panelDashClientes" class="menu-usuarios oculto">
+            <h2>👥 Clientes registrados</h2>
+            <div id="contenidoDashClientes"></div>
+        </div>
+
+    </section>
+
+    <!-- ================= INICIO ================= -->
+    <section id="inicio" class="seccion">
+
+        <h2>Panel principal</h2>
+
+        <div class="tarjetas">
+
+            <div id="tarjetaUsuarios" class="tarjeta tarjeta-clic" onclick="abrirPanel('menuUsuarios')"
+                 ondblclick="cerrarPanel('menuUsuarios')">
+                <h3>👥 Usuarios</h3>
+                <p id="cantidadUsuarios"></p>
+                <span>Administrar usuarios</span>
+            </div>
+
+            <div id="tarjetaRegistro" class="tarjeta tarjeta-clic" onclick="abrirPanel('registroUsuarios')"
+                 ondblclick="cerrarPanel('registroUsuarios')">
+                <h3>👥 Registro de Usuarios</h3>
+                <p id="cantidadRegistro"></p>
+                <span>Lista de usuarios</span>
+            </div>
+
+        </div>
+
+        <!-- MENÚ USUARIOS -->
+        <div id="menuUsuarios" class="menu-usuarios oculto">
+            <h2>👥 Administración de Usuarios</h2>
+            <div class="botones-usuarios">
+                <button onclick="mostrarOpcionUsuario('ingresar')">➕ Ingresar usuario</button>
+                <button onclick="mostrarOpcionUsuario('consultar')">🔎 Consultar usuario</button>
+                <button onclick="mostrarOpcionUsuario('editar')">✏️ Editar usuario</button>
+            </div>
+            <div id="contenidoUsuarios">
+                
+            </div>
+        </div>
+
+
+<!-- ==========================================
+     REGISTRO DE USUARIOS
+========================================== -->
+
+<div id="registroUsuarios" class="menu-usuarios oculto">
+
+    <div class="encabezado-registro">
+
+        <div>
+            <h2>📋 Registro de Usuarios</h2>
+
+            <p>
+                Consulta y visualización del registro
+                de usuarios del sistema.
+            </p>
+        </div>
+
+        <div class="icono-registro">
+            👥
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         RESUMEN
+    ========================================== -->
+
+    <div class="resumen-registro">
+
+        <div class="tarjeta-registro">
+
+            <div class="icono-tarjeta">
+                👥
+            </div>
+
+            <div>
+                <span>Total de usuarios</span>
+                <strong>0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="tarjeta-registro">
+
+            <div class="icono-tarjeta">
+                ✅
+            </div>
+
+            <div>
+                <span>Usuarios activos</span>
+                <strong>0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="tarjeta-registro">
+
+            <div class="icono-tarjeta">
+                🔒
+            </div>
+
+            <div>
+                <span>Usuarios inactivos</span>
+                <strong>0</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         TABLA DE REGISTRO
+    ========================================== -->
+
+    <div class="contenedor-registro">
+
+        <div class="titulo-tabla-registro">
+
+            <div>
+                <h3>📑 Registro de usuarios</h3>
+
+                <p>
+                    Historial y datos generales de los usuarios.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="btn-actualizar-registro"
+            >
+                🔄 Actualizar
+            </button>
+
+        </div>
+
+
+        <div class="tabla-registro">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Nombre</th>
+
+                        <th>Usuario</th>
+
+                        <th>Rol</th>
+
+                        <th>Estado</th>
+
+                        <th>Fecha de registro</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td colspan="6" class="registro-vacio">
+
+                            📋 No hay registros para mostrar.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    </section>
+
+    <!-- ================= INVENTARIOS ================= -->
+    <section id="inventarios" class="seccion oculto">
+
+        <h2>📦 Panel de Inventarios</h2>
+        <p>Administración de productos, compras, existencias y proveedores.</p>
+
+        <div class="tarjetas">
+
+            
+            
+
+            <a href="producto.html" class="tarjeta tarjeta-clic"
+               style="text-decoration: none; color: inherit;">
+                <h3>📦 Nuevo Productos</h3>
+                <p id="cantidadProductos">0</p>
+                <span>Administrar productos</span>
+            </a>
+
+            <div class="tarjeta tarjeta-clic" onclick="abrirCompras()">
+                <h3>🛒 Compras Nuevas</h3>
+                <p id="cantidadCompras">0</p>
+                <span>Abastecer compras</span>
+            </div>
+            
+
+            <div class="tarjeta tarjeta-clic" onclick="mostrarStock()">
+                <h3>📊 Stock</h3>
+                <p id="cantidadStock">0</p>
+                <span>Unidades en existencia</span>
+            </div>
+
+
+
+            <div class="tarjeta tarjeta-clic" onclick="mostrarProveedores()">
+                <h3>🚚 Proveedores</h3>
+                <p id="cantidadProveedores">0</p>
+                <span>Proveedores registrados</span>
+            </div>
+
+        </div>
+
+        
+             <!-- PANELES DE INVENTARIO -->
+
+             <!-- PANEL DE STOCK -->
+        <div id="menuStock" class="menu-usuarios oculto">
+            <h2>📊 Stock de productos</h2>
+            <div id="contenidoStock"></div>
+        </div>
+
+        <!-- PANEL DE PROVEEDORES -->
+        <div id="menuProveedores" class="menu-usuarios oculto">
+            <h2>🚚 Proveedores</h2>
+            <div id="contenidoProveedores"></div>
+        </div>
+
+
+        <!-- PANEL DE COMPRAS -->
+        <div id="menuCompras" class="menu-usuarios oculto">
+            <h2>🛒 Compras</h2>
+            <div id="contenidoCompras"></div>
+        </div>
+
+            <!-- PANEL DE VENTA -->
+        <div id="menuVenta" class="menu-usuarios oculto">
+            <h2>📋 Venta</h2>
+            <div id="contenidoVenta"></div>
+        </div>
+
+
+        
+
+    </section>
+
+    <!-- ================= VENTAS ================= -->
+    <section id="ventas" class="seccion oculto">
+
+        <h2>🧾 Panel de Ventas</h2>
+
+        <div class="tarjetas">
+
+            <div id="tarjetaVentas" class="tarjeta tarjeta-clic" onclick="abrirPanel('menuVentas')"
+                 ondblclick="cerrarPanel('menuVentas')">
+                <h3>🧾 Registrar venta</h3>
+                <p id="cantidadVentas">0</p>
+                <span>Registrar venta</span>
+            </div>
+
+            <div id="tarjetaClientes" class="tarjeta tarjeta-clic" onclick="abrirPanel('menuClientes')"
+                 ondblclick="cerrarPanel('menuClientes')">
+                <h3>👥 Clientes</h3>
+                <p id="cantidadClientes">0</p>
+                <span>Registrar cliente</span>
+            </div>
+
+            <div id="tarjetaCaja" class="tarjeta tarjeta-clic" onclick="abrirPanel('menuCaja')"
+                 ondblclick="cerrarPanel('menuCaja')">
+                <h3>💰 Cuadre de caja</h3>
+                <p id="cantidadCaja"></p>
+                <span>Realizar cuadre</span>
+            </div>
+
+        </div>
+
+        <div id="menuVentas" class="menu-usuarios oculto">
+            <h2>🧾 Administración de Ventas</h2>
+            <div class="botones-usuarios">
+                <button onclick="mostrarOpcionVentas('ventas','registrar')">➕ Registrar venta</button>
+                <button onclick="mostrarOpcionVentas('ventas','consultar')">🔎 Consultar ventas</button>
+                <button onclick="mostrarOpcionVentas('ventas','anular')">🚫 Anular venta</button>
+            </div>
+            <div id="contenidoVentas"></div>
+        </div>
+
+        <div id="menuClientes" class="menu-usuarios oculto">
+            <h2>👥 Administración de Clientes</h2>
+            <div class="botones-usuarios">
+                <button onclick="mostrarOpcionVentas('clientes','ingresar')">➕ Registrar cliente</button>
+                <button onclick="mostrarOpcionVentas('clientes','consultar')">🔎 Consultar clientes</button>
+                <button onclick="mostrarOpcionVentas('clientes','editar')">✏️ Editar cliente</button>
+            </div>
+            <div id="contenidoClientes"></div>
+        </div>
+
+        <div id="menuCaja" class="menu-usuarios oculto">
+            <h2>💰 Cuadre de Caja</h2>
+            <div class="botones-usuarios">
+                <button onclick="mostrarOpcionVentas('caja','realizar')">🧮 Realizar cuadre</button>
+                <button onclick="mostrarOpcionVentas('caja','historial')">📋 Historial de cuadres</button>
+            </div>
+            <div id="contenidoCaja"></div>
+        </div>
+
+    </section>
+
+
+    <!-- ================= REPORTES ================= -->
+    <section id="reportes" class="seccion oculto">
+
+        <h2>📊 Reportes</h2>
+
+        <div class="tarjetas">
+
+            <div id="tarjetaPDF" class="tarjeta tarjeta-clic" onclick="abrirPanel('menuPDF')"
+                 ondblclick="cerrarPanel('menuPDF')">
+                <h3>📄 Reporte PDF</h3>
+                <p id="cantidadPDF"></p>
+                <span>Generar reporte PDF</span>
+            </div>
+
+            <div id="tarjetaExcel" class="tarjeta tarjeta-clic" onclick="abrirPanel('menuExcel')"
+                 ondblclick="cerrarPanel('menuExcel')">
+                <h3>📊 Reporte Excel</h3>
+                <p id="cantidadExcel"></p>
+                <span>Generar reporte Excel</span>
+            </div>
+
+        </div>
+
+        <div id="menuPDF" class="menu-usuarios oculto">
+            <h2>📄 Reportes en PDF</h2>
+            <div class="botones-usuarios">
+                <button onclick="mostrarOpcionReporte('pdf','ventas')">🧾 Ventas</button>
+                <button onclick="mostrarOpcionReporte('pdf','inventario')">📦 Inventario</button>
+                <button onclick="mostrarOpcionReporte('pdf','compras')">🛒 Compras</button>
+            </div>
+            <div id="contenidoPDF"></div>
+        </div>
+
+        <div id="menuExcel" class="menu-usuarios oculto">
+            <h2>📊 Reportes en Excel</h2>
+            <div class="botones-usuarios">
+                <button onclick="mostrarOpcionReporte('excel','ventas')">🧾 Ventas</button>
+                <button onclick="mostrarOpcionReporte('excel','inventario')">📦 Inventario</button>
+                <button onclick="mostrarOpcionReporte('excel','compras')">🛒 Compras</button>
+            </div>
+            <div id="contenidoExcel"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/lib/jspdf.umd.min.js"></script>
+<script src="js/lib/jspdf.plugin.autotable.min.js"></script>
+<script src="js/lib/xlsx.full.min.js"></script>
+<script src="js/dashboard.js"></script>
+
+ 
+</body>
+</html>
+

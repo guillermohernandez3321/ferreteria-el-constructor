@@ -1,0 +1,11 @@
+# Contraseña de la base de datos (no se sube)
+backend/conexion.php
+
+# Archivos del editor y carpetas viejas
+.vscode/
+ventas/
+inventario/
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store

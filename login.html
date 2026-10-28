@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ferretería - Login</title>
+
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/cargas.css">
+
+</head>
+
+
+<body class="pagina-login">
+
+
+    <!-- ==========================================
+         CAJA DE LOGIN
+    ========================================== -->
+
+    <form class="caja-login" onsubmit="iniciarSesion(); return false;">
+
+        <h1>Login</h1>
+
+
+        <img
+            class="img"
+            src="img/logo2.jpg"
+            alt="El Constructor"
+        >
+
+        <!-- USUARIO -->
+
+        <input
+            type="text"
+            id="usuario"
+            placeholder="Usuario"
+            aria-label="Usuario"
+            autocomplete="username"
+        >
+
+
+        <!-- CONTRASEÑA -->
+
+        <div class="campo-clave">
+
+            <input
+                type="password"
+                id="clave"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+            >
+
+            <button
+                type="button"
+                id="toggle-clave"
+                aria-label="Mostrar contraseña"
+            >
+                👁️
+            </button>
+
+        </div>
+
+
+        <!-- BOTÓN INGRESAR -->
+
+        <button type="submit">
+            Ingresar
+        </button>
+
+
+        <!-- MENSAJE -->
+
+        <p id="mensaje" aria-live="polite"></p>
+
+    </form>
+
+
+    <!-- ==========================================
+         PANTALLA DE CARGA
+    ========================================== -->
+
+    <div
+        id="pantallaCarga"
+        class="pantalla-carga oculto"
+    >
+
+        <div class="cargador"></div>
+
+        <h2>Iniciando sesión...</h2>
+
+        <p>Por favor espera</p>
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="js/login.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,239 @@
+
+/* ===================================
+   ESTILOS GENERALES
+   Sistema de Gestión de Ferretería
+=================================== */
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    margin: 0;
+
+}
+
+
+/* ===================================
+   PANTALLA DE LOGIN
+=================================== */
+
+.pagina-login {
+
+    background-image: url("../img/FONDO_LOGIN.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: 100vh;
+
+}
+
+
+/* ===================================
+   CAJA DE LOGIN
+=================================== */
+
+.caja-login {
+
+    margin: 25px;
+
+    background: rgba(83, 109, 127, 0.35);
+
+    padding: 30px 40px;
+
+    border-radius: 5px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    width: 320px;
+
+    backdrop-filter: blur(5px);
+
+}
+
+
+/* ===================================
+   TÍTULO
+=================================== */
+
+.caja-login h1 {
+
+    text-align: center;
+
+    color: #144174;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+
+/* ===================================
+   INPUTS
+=================================== */
+
+.caja-login input {
+
+    width: 100%;
+
+    padding: 10px;
+
+    margin: 8px 0;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ===================================
+   CAMPO DE CONTRASEÑA
+=================================== */
+
+.campo-clave {
+
+    position: relative;
+
+    margin: 8px 0;
+
+}
+
+
+/* Input de contraseña */
+
+.campo-clave input {
+
+    margin: 0;
+
+    padding-right: 45px;
+
+}
+
+
+/* ===================================
+   BOTÓN MOSTRAR CONTRASEÑA
+=================================== */
+
+.caja-login .campo-clave button#toggle-clave {
+
+    position: absolute;
+
+    right: 6px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 35px;
+
+    height: 35px;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: transparent;
+
+    color: #333;
+
+    border: none;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    line-height: 1;
+
+}
+
+
+/* Efecto al pasar el mouse */
+
+.caja-login .campo-clave button#toggle-clave:hover {
+
+    background: rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* ===================================
+   BOTÓN INGRESAR
+=================================== */
+
+.caja-login > button[type="submit"] {
+
+    width: 100%;
+
+    padding: 10px;
+
+    background: rgb(37, 37, 95);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+
+}
+
+
+.caja-login > button[type="submit"]:hover {
+
+    background: #14523f;
+
+}
+
+
+/* ===================================
+   MENSAJE
+=================================== */
+
+#mensaje {
+
+    color: red;
+
+    text-align: center;
+
+    margin-top: 10px;
+
+    font-size: 14px;
+
+}
+
+
+/* ===================================
+   LOGO
+=================================== */
+
+.img {
+
+    display: block;
+
+    width: 340px;
+
+    max-width: 100%;
+
+    height: auto;
+
+    border-radius: 50%;
+
+    margin: 0 auto 20px auto;
+
+}
