@@ -19,7 +19,7 @@ Lo desarrollé como proyecto final individual del curso de Algoritmos de Ingenie
 | Parte | Tecnología |
 |---|---|
 | Interfaz | HTML, CSS y JavaScript |
-| Servidor | PHP con `mysqli` |
+| Servidor | PHP con `MySLQ` |
 | Base de datos | MySQL 8 |
 | Reportes | jsPDF, jsPDF-AutoTable y SheetJS |
 | Entorno local | XAMPP |
