@@ -810,6 +810,23 @@ async function consultarTodosLosUsuarios() {
 
 
 // ==========================================
+// ESCAPAR HTML (MOSTRAR DATOS COMO TEXTO)
+// ==========================================
+
+function escaparHTML(texto) {
+
+    const div =
+        document.createElement("div");
+
+    // textContent guarda el dato como texto, no como HTML
+    div.textContent =
+        texto;
+
+    return div.innerHTML;
+}
+
+
+// ==========================================
 // MOSTRAR TABLA DE USUARIOS
 // ==========================================
 
@@ -889,15 +906,15 @@ function mostrarTablaUsuarios(usuarios) {
                 </td>
 
                 <td>
-                    ${usuario.nombre}
+                    ${escaparHTML(usuario.nombre)}
                 </td>
 
                 <td>
-                    ${usuario.usuario}
+                    ${escaparHTML(usuario.usuario)}
                 </td>
 
                 <td>
-                    ${usuario.rol}
+                    ${escaparHTML(usuario.rol)}
                 </td>
 
                 <td>
